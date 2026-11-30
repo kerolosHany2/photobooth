@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111113">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Photo Booth</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+<style id="pageStyle"></style>
+</head>
+<body>
+<section id="s-home" class="screen active">
+  <header><h1 data-i18n="title"></h1><button id="lang" class="pill">EN</button></header>
+  <h2 data-i18n="mode"></h2>
+  <div class="chips" id="modes">
+    <button data-mode="single" data-i18n="m_single"></button>
+    <button data-mode="strip3" data-i18n="m_strip3"></button>
+    <button data-mode="strip4" data-i18n="m_strip4"></button>
+    <button data-mode="grid" data-i18n="m_grid"></button>
+    <button data-mode="custom" data-i18n="m_custom"></button>
+  </div>
+  <h2 data-i18n="orient"></h2>
+  <div class="chips" id="orients">
+    <button data-orient="portrait" data-i18n="portrait"></button>
+    <button data-orient="landscape" data-i18n="landscape"></button>
+  </div>
+  <div id="frameBox" hidden>
+    <h2 data-i18n="frames"></h2>
+    <div id="frames"></div>
+    <label class="btn"><span data-i18n="importFrame"></span><input id="frameFile" type="file" accept="image/png" hidden></label>
+  </div>
+  <label class="row"><input type="checkbox" id="cd"><span data-i18n="countdown"></span></label>
+  <button id="start" class="primary" data-i18n="start"></button>
+  <p class="note" data-i18n="privacy"></p>
+</section>
+
+<section id="s-cam" class="screen">
+  <video id="video" playsinline muted autoplay></video>
+  <div id="count"></div><div id="flash"></div>
+  <p id="camErr" class="err" hidden></p>
+  <div class="top"><button id="camBack" class="round">✕</button><span id="counter" class="pill"></span><button id="flip" class="round">⇄</button></div>
+  <div class="bottom"><div id="thumbs"></div><button id="shutter" class="shutter" aria-label="capture"></button></div>
+</section>
+
+<section id="s-comp" class="screen">
+  <header><h1 data-i18n="preview"></h1><button id="compBack" class="pill" data-i18n="back"></button></header>
+  <canvas id="preview"></canvas>
+  <div class="panel">
+    <h3><span data-i18n="photo"></span> <span id="selNo"></span></h3>
+    <label><span data-i18n="zoom"></span><input type="range" id="zoom" min="0.5" max="3" step="0.01"></label>
+    <label><span>X</span><input type="range" id="px" min="-0.5" max="0.5" step="0.005"></label>
+    <label><span>Y</span><input type="range" id="py" min="-0.5" max="0.5" step="0.005"></label>
+    <div class="row">
+      <select id="adjFit"><option value="cover" data-i18n="cover"></option><option value="contain" data-i18n="contain"></option></select>
+      <button id="resetAdj" class="pill" data-i18n="reset"></button>
+      <button id="retake" class="pill" data-i18n="retake"></button>
+    </div>
+    <h3 data-i18n="page"></h3>
+    <label><span data-i18n="orient"></span><select id="orientSel"><option value="portrait" data-i18n="portrait"></option><option value="landscape" data-i18n="landscape"></option></select></label>
+    <label><span data-i18n="margin"></span><input type="range" id="margin" min="0" max="10" step="0.5"></label>
+    <label><span data-i18n="pageFit"></span><select id="pfit"><option value="fit" data-i18n="fit"></option><option value="fill" data-i18n="fill"></option></select></label>
+    <label><span data-i18n="bg"></span><input type="color" id="bg"></label>
+    <label><span data-i18n="format"></span><select id="fmt"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option></select></label>
+  </div>
+  <div class="actions"><button id="save" class="primary" data-i18n="save"></button><button id="print" class="primary alt" data-i18n="print"></button></div>
+</section>
+
+<section id="s-edit" class="screen">
+  <header><h1 data-i18n="editor"></h1><button id="edCancel" class="pill" data-i18n="cancel"></button></header>
+  <p class="note" data-i18n="edHint"></p>
+  <div class="edwrap"><canvas id="edCanvas"></canvas></div>
+  <input id="frameName" type="text" data-i18n-ph="name">
+  <label class="row"><input type="checkbox" id="above" checked><span data-i18n="above"></span></label>
+  <div class="row"><button id="edUndo" class="pill" data-i18n="undo"></button><button id="edClear" class="pill" data-i18n="clear"></button></div>
+  <button id="edSave" class="primary" data-i18n="saveFrame"></button>
+</section>
+
+<div id="toast"></div>
+<div id="printArea"><img id="printImg" alt=""></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
